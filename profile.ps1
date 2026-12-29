@@ -48,6 +48,12 @@ function la { Get-ChildItem -Force @args }
 # ====================================================
 # Git Aliases
 # ====================================================
+# Built-in aliases take precedence over functions, so remove the ones that clash:
+# gc (Get-Content), gp (Get-ItemProperty), gl (Get-Location). -Force: they are read-only in 5.1.
+foreach ($name in 'gc', 'gp', 'gl') {
+    if (Test-Path "Alias:$name") { Remove-Item "Alias:$name" -Force }
+}
+
 function gs  { git status @args }
 function gb  { git branch @args }
 function gc  { git commit @args }
@@ -120,7 +126,7 @@ function Gonit {
         default     { Write-Error "Unsupported URL format: $url"; return }
     }
 
-    go mod init $path
+    go mod init $path.ToLower()
 }
 
 Set-Alias -Name ginit -Value Gonit

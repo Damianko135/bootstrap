@@ -55,7 +55,7 @@ function Invoke-PackageAction {
 
     $data = Get-Content $PackagesJson -Raw | ConvertFrom-Json
     $packages = $data.packages
-    if ($data.managers) { $preferred = $data.managers } else { $preferred = @('Chocolatey','WinGet') }
+    if ($data.managers) { $preferred = $data.managers } else { $preferred = @('WinGet','Chocolatey') }
 
     $choco = Test-PackageManagerAvailable -PackageManager Chocolatey
     $winget = Test-PackageManagerAvailable -PackageManager WinGet

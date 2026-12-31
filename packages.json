@@ -1,7 +1,7 @@
 {
   "managers": [
-    "Chocolatey",
-    "WinGet"
+    "WinGet",
+    "Chocolatey"
   ],
   "packages": [
     {
